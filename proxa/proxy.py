@@ -146,10 +146,10 @@ class Proxy:
                     if ip_info is not None:
                         return True, ip_info, None
 
-                except (ProxyError, ConnectTimeout, ReadTimeout) as e:
+                except ProxyError as e:
                     # پروکسی کار نمی‌کند؛ رفتن به سرویس بعدی هم بی‌فایده است
-                    return False, None, f"{type(e).__name__}: {e}"
-                except Exception as e:                        # noqa: BLE001
+                    return False, None, f"ProxyError: {e}"
+                except Exception as e:                        
                     last_error = f"{address}: {type(e).__name__}: {e}"
                     continue
 
