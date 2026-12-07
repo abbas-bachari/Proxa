@@ -212,8 +212,6 @@ class Proxy:
             ip_info = None
             try:
                 response = requests.get(address, timeout=timeout, headers=headers, proxies=self.for_requests)
-                if response.status_code != 200:
-                    continue
 
                 match address:
                     case 'http://ip-api.com/json/':
@@ -249,8 +247,8 @@ class Proxy:
                 if ip_info:
                     return True, ip_info, None
 
-            except (ProxyError, ConnectTimeout, ReadTimeout) as e:
-                return False, None, str(e)
+            # except (ProxyError, ConnectTimeout, ReadTimeout) as e:
+            #     return False, None, str(e)
             except Exception as e:
                 continue
                 
